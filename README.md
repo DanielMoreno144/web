@@ -13,3 +13,7 @@ Proyecto desarrollado para la guía de Git.
 ## Autor
 
 Daniel Moreno
+
+## Descripción
+
+Esta aplicación permite administrar medicamentos, familiares y generar reportes.
