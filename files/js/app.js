@@ -275,7 +275,7 @@ function computeMemberStats(member) {
   return { total, taken, pending, nextDose, lastTakenTime, status };
 }
 
-
+/* ---------------- Datos de demostración ---------------- */
 function seedDemoDataIfNeeded(email) {
   const seedFlag = DB_KEYS.SEEDED + email.toLowerCase();
   if (localStorage.getItem(seedFlag)) return;
