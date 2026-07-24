@@ -841,7 +841,7 @@ input, select, textarea { font-family: inherit; }
 .avatar-edit-btn {
   position: absolute; bottom: 0; right: 0;
   width: 28px; height: 28px; border-radius: 50%;
-  background: var(--purple); color: #fff; border: 3px solid #fff;
+  background: var(--purple); color: #08aaeb; border: 3px solid #fff;
   display: flex; align-items: center; justify-content: center;
 }
 .profile-header h2 { margin: 0 0 6px; font-size: 19px; }
