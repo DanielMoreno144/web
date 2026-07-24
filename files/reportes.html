@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reportes — AlimCheck</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C12 21 4 15.5 4 9.8C4 6.6 6.5 4.5 9 4.5C10.4 4.5 11.5 5.1 12 6C12.5 5.1 13.6 4.5 15 4.5C17.5 4.5 20 6.6 20 9.8C20 15.5 12 21 12 21Z"/></svg></div>
+      <div><div class="logo-text">Alim<span>Check</span></div><div class="tagline">Plataforma para cuidadores</div></div>
+    </div>
+    <ul class="nav-list">
+      <li><a href="dashboard.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        Panel de control</a></li>
+      <li><a href="reportes.html" class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+        Reportes</a></li>
+      <li><a href="consejos.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 2Z"/></svg>
+        Consejos</a></li>
+      <li><a href="calendario.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Calendario</a></li>
+      <li><a href="medicamentos.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="9" rx="3" transform="rotate(-20 12 12)"/><path d="M8 12h8" transform="rotate(-20 12 12)"/></svg>
+        Lista de medicamentos</a></li>
+    </ul>
+    <div class="sidebar-help">
+      <div class="help-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2 1.8-2 3.5M12 17h.01"/></svg></div>
+      <p>¿Necesitas ayuda? Estamos aquí para apoyarte.</p>
+      <button class="btn-help" id="help-btn">Centro de ayuda</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h1>Reportes</h1>
+        <div class="subtitle">Revisa la adherencia a los medicamentos de tu familia.</div>
+      </div>
+      <div class="topbar-right">
+        <button class="bell-btn" id="tb-bell"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="bell-badge">2</span></button>
+        <div class="user-menu">
+          <button class="user-chip" id="tb-user-chip">
+            <div class="avatar js-user-avatar">U</div>
+            <div class="who"><div class="name" id="tb-user-name">—</div><div class="role">Cuidadora</div></div>
+          </button>
+          <div class="dropdown" id="tb-dropdown">
+            <a href="perfil.html">Mi perfil</a>
+            <button id="tb-logout" class="danger">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stat-row" style="margin-bottom:20px;">
+      <div class="stat-card">
+        <div class="stat-icon green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg></div>
+        <div><div class="stat-num" id="rp-adherence">0%</div><div class="stat-label">Adherencia hoy</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></div>
+        <div><div class="stat-num" id="rp-total">0</div><div class="stat-label">Dosis programadas hoy</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <div><div class="stat-num" id="rp-pending">0</div><div class="stat-label">Pendientes hoy</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon purple"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c.5-3.5 3-5.5 6-5.5s5.5 2 6 5.5M15 20c.3-2.3 1.7-3.8 4-4"/></svg></div>
+        <div><div class="stat-num" id="rp-family">0</div><div class="stat-label">Familiares monitoreados</div></div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom:20px;">
+      <div class="card">
+        <h3 class="card-title">Dosis tomadas — últimos 7 días</h3>
+        <p class="text-muted" style="font-size:12.5px; margin-top:-8px;">Muestra ilustrativa combinando el registro real de hoy con un historial simulado.</p>
+        <div class="bar-chart" id="bar-chart"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">Adherencia por familiar</h3>
+        <div id="member-adherence"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 class="card-title">Detalle por familiar</h3>
+      <div id="report-detail"></div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  const user = requireAuth();
+  if (user) {
+    initTopbar(user);
+    renderReports();
+  }
+
+  function renderReports() {
+    const family = getFamily(user.email);
+    let total = 0, taken = 0;
+    family.forEach(m => { const s = computeMemberStats(m); total += s.total; taken += s.taken; });
+    const pct = total === 0 ? 0 : Math.round((taken / total) * 100);
+
+    document.getElementById('rp-adherence').textContent = `${pct}%`;
+    document.getElementById('rp-total').textContent = total;
+    document.getElementById('rp-pending').textContent = total - taken;
+    document.getElementById('rp-family').textContent = family.length;
+
+    // Gráfico de barras: últimos 6 días simulados + hoy real
+    const days = ['Hace 6d','Hace 5d','Hace 4d','Hace 3d','Hace 2d','Ayer','Hoy'];
+    const values = days.map((label, i) => {
+      if (i === days.length - 1) return pct;
+      // variación simulada estable (no aleatoria en cada render) basada en el índice
+      return Math.max(40, Math.min(100, 70 + ((i * 37) % 30) - 10));
+    });
+    document.getElementById('bar-chart').innerHTML = values.map((v, i) => `
+      <div class="bar-col">
+        <div class="bar-fill" style="height:${Math.max(v, 6)}%; background:${i === values.length - 1 ? 'var(--purple)' : 'var(--purple-light)'};"></div>
+        <div class="bar-label">${days[i]}</div>
+      </div>`).join('');
+
+    // Adherencia por familiar
+    const adherenceEl = document.getElementById('member-adherence');
+    if (family.length === 0) {
+      adherenceEl.innerHTML = `<p class="text-muted" style="font-size:13.5px;">Agrega familiares para ver su adherencia.</p>`;
+    } else {
+      adherenceEl.innerHTML = family.map(m => {
+        const s = computeMemberStats(m);
+        const p = s.total === 0 ? 0 : Math.round((s.taken / s.total) * 100);
+        const color = p >= 80 ? 'var(--green)' : p >= 50 ? 'var(--orange)' : 'var(--red)';
+        return `
+          <div style="margin-bottom:16px;">
+            <div class="flex-between" style="margin-bottom:6px; font-size:13px;">
+              <span style="font-weight:600;">${m.emoji || ''} ${escapeHtml(m.name)}</span>
+              <span style="font-weight:700; color:${color};">${p}%</span>
+            </div>
+            <div style="height:8px; border-radius:6px; background:var(--purple-lighter); overflow:hidden;">
+              <div style="height:100%; width:${p}%; background:${color}; border-radius:6px;"></div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Detalle
+    const detailEl = document.getElementById('report-detail');
+    detailEl.innerHTML = family.length === 0
+      ? `<div class="empty-state"><p>No hay datos suficientes todavía. Agrega un familiar para comenzar a generar reportes.</p><a href="add-familiar.html" class="btn btn-primary">Agregar familiar</a></div>`
+      : `<table style="width:100%; border-collapse:collapse; font-size:13.5px;">
+          <thead><tr style="text-align:left; color:var(--text-muted); font-size:12px;">
+            <th style="padding:8px 6px; border-bottom:1px solid var(--border);">Familiar</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--border);">Programados</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--border);">Tomados</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--border);">Pendientes</th>
+            <th style="padding:8px 6px; border-bottom:1px solid var(--border);">Estado</th>
+          </tr></thead>
+          <tbody>
+            ${family.map(m => {
+              const s = computeMemberStats(m);
+              return `<tr>
+                <td style="padding:10px 6px; border-bottom:1px solid var(--border); font-weight:600;">${m.emoji || ''} ${escapeHtml(m.name)}</td>
+                <td style="padding:10px 6px; border-bottom:1px solid var(--border);">${s.total}</td>
+                <td style="padding:10px 6px; border-bottom:1px solid var(--border);">${s.taken}</td>
+                <td style="padding:10px 6px; border-bottom:1px solid var(--border);">${s.pending}</td>
+                <td style="padding:10px 6px; border-bottom:1px solid var(--border);">${s.pending === 0 ? '<span class="pill pill-green">Al día</span>' : '<span class="pill pill-orange">Pendiente</span>'}</td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>`;
+  }
+
+  document.getElementById('help-btn').addEventListener('click', () => showToast('Puedes escribirnos por WhatsApp o correo desde el Centro de ayuda.'));
+</script>
+</body>
+</html>

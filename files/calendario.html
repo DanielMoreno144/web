@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendario — AlimCheck</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C12 21 4 15.5 4 9.8C4 6.6 6.5 4.5 9 4.5C10.4 4.5 11.5 5.1 12 6C12.5 5.1 13.6 4.5 15 4.5C17.5 4.5 20 6.6 20 9.8C20 15.5 12 21 12 21Z"/></svg></div>
+      <div><div class="logo-text">Alim<span>Check</span></div><div class="tagline">Plataforma para cuidadores</div></div>
+    </div>
+    <ul class="nav-list">
+      <li><a href="dashboard.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        Panel de control</a></li>
+      <li><a href="reportes.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+        Reportes</a></li>
+      <li><a href="consejos.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 2Z"/></svg>
+        Consejos</a></li>
+      <li><a href="calendario.html" class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Calendario</a></li>
+      <li><a href="medicamentos.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="9" rx="3" transform="rotate(-20 12 12)"/><path d="M8 12h8" transform="rotate(-20 12 12)"/></svg>
+        Lista de medicamentos</a></li>
+    </ul>
+    <div class="sidebar-help">
+      <div class="help-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2 1.8-2 3.5M12 17h.01"/></svg></div>
+      <p>¿Necesitas ayuda? Estamos aquí para apoyarte.</p>
+      <button class="btn-help" id="help-btn">Centro de ayuda</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <h1>Calendario</h1>
+        <div class="subtitle">Consulta el historial y las próximas dosis de tu familia.</div>
+      </div>
+      <div class="topbar-right">
+        <button class="bell-btn" id="tb-bell"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span class="bell-badge">2</span></button>
+        <div class="user-menu">
+          <button class="user-chip" id="tb-user-chip">
+            <div class="avatar js-user-avatar">U</div>
+            <div class="who"><div class="name" id="tb-user-name">—</div><div class="role">Cuidadora</div></div>
+          </button>
+          <div class="dropdown" id="tb-dropdown">
+            <a href="perfil.html">Mi perfil</a>
+            <button id="tb-logout" class="danger">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 class="card-title">
+          <button class="btn btn-ghost btn-sm" id="prev-month">‹</button>
+          <span id="month-label">—</span>
+          <button class="btn btn-ghost btn-sm" id="next-month">›</button>
+        </h3>
+        <div class="calendar-grid" id="cal-labels"></div>
+        <div class="calendar-grid" id="cal-grid" style="margin-top:6px;"></div>
+        <div style="display:flex; gap:16px; margin-top:16px; font-size:12px; color:var(--text-muted);">
+          <span><span class="legend-dot" style="background:var(--green);"></span>Todo al día</span>
+          <span><span class="legend-dot" style="background:var(--orange);"></span>Con pendientes</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title" id="day-title">Hoy</h3>
+        <div id="day-content"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  const user = requireAuth();
+  let viewDate = new Date();
+  let selectedDate = todayKey();
+
+  if (user) {
+    initTopbar(user);
+    renderCalendar();
+    renderDay();
+  }
+
+  function renderCalendar() {
+    const labelsEl = document.getElementById('cal-labels');
+    const dayNames = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+    labelsEl.innerHTML = dayNames.map(d => `<div class="cal-daylabel">${d}</div>`).join('');
+
+    document.getElementById('month-label').textContent = viewDate.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+
+    const year = viewDate.getFullYear();
+    const month = viewDate.getMonth();
+    const firstDay = new Date(year, month, 1);
+    const startOffset = firstDay.getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const family = getFamily(user.email);
+    const gridEl = document.getElementById('cal-grid');
+    let html = '';
+
+    for (let i = 0; i < startOffset; i++) html += `<div class="cal-cell muted"></div>`;
+
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateObj = new Date(year, month, day);
+      const dateKey = dateObj.toISOString().slice(0, 10);
+      const isToday = dateKey === todayKey();
+      const isSelected = dateKey === selectedDate;
+
+      // Solo mostramos "estado" real para el día de hoy (los demás son informativos)
+      let dotColor = null;
+      if (isToday && family.length > 0) {
+        const anyPending = family.some(m => computeMemberStats(m).pending > 0);
+        dotColor = anyPending ? 'var(--orange)' : 'var(--green)';
+      }
+
+      html += `<div class="cal-cell ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" data-date="${dateKey}">
+        <span>${day}</span>
+        ${dotColor ? `<div class="dot-row"><span class="dot" style="background:${dotColor}"></span></div>` : ''}
+      </div>`;
+    }
+
+    gridEl.innerHTML = html;
+    gridEl.querySelectorAll('.cal-cell[data-date]').forEach(cell => {
+      cell.addEventListener('click', () => {
+        selectedDate = cell.dataset.date;
+        renderCalendar();
+        renderDay();
+      });
+    });
+  }
+
+  function renderDay() {
+    const family = getFamily(user.email);
+    const isToday = selectedDate === todayKey();
+    document.getElementById('day-title').textContent = isToday ? 'Hoy' : formatDateLong(selectedDate);
+
+    if (family.length === 0) {
+      document.getElementById('day-content').innerHTML = `<p class="text-muted" style="font-size:13.5px;">Agrega un familiar para ver su calendario de medicamentos.</p>`;
+      return;
+    }
+
+    let html = '';
+    family.forEach(member => {
+      const meds = member.medications || [];
+      if (meds.length === 0) return;
+      html += `<div style="margin-bottom:18px;">
+        <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; font-weight:700; font-size:13.5px;">
+          <span class="avatar" style="width:26px;height:26px;font-size:12px;">${member.emoji || initials(member.name)}</span>
+          ${escapeHtml(member.name)}
+        </div>`;
+      meds.slice().sort((a,b) => timeToMinutes(a.time) - timeToMinutes(b.time)).forEach(med => {
+        const taken = isToday && med.log && med.log[selectedDate];
+        html += `
+          <div class="med-row" style="margin-bottom:8px;">
+            <div class="med-check ${taken ? 'taken' : ''}" style="cursor:default;">${taken ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6 9 17l-5-5"/></svg>' : ''}</div>
+            <div class="med-info">
+              <div class="med-name">${escapeHtml(med.name)}</div>
+              <div class="med-sub">${escapeHtml(med.dose)}</div>
+            </div>
+            <div class="med-time">${formatTime12(med.time)}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    });
+
+    document.getElementById('day-content').innerHTML = html || `<p class="text-muted" style="font-size:13.5px;">No hay medicamentos programados.</p>`;
+  }
+
+  document.getElementById('prev-month').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() - 1);
+    renderCalendar();
+  });
+  document.getElementById('next-month').addEventListener('click', () => {
+    viewDate.setMonth(viewDate.getMonth() + 1);
+    renderCalendar();
+  });
+
+  document.getElementById('help-btn').addEventListener('click', () => showToast('Puedes escribirnos por WhatsApp o correo desde el Centro de ayuda.'));
+</script>
+</body>
+</html>

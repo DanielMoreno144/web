@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agregar familiar — AlimCheck</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21C12 21 4 15.5 4 9.8C4 6.6 6.5 4.5 9 4.5C10.4 4.5 11.5 5.1 12 6C12.5 5.1 13.6 4.5 15 4.5C17.5 4.5 20 6.6 20 9.8C20 15.5 12 21 12 21Z"/></svg>
+      </div>
+      <div>
+        <div class="logo-text">Alim<span>Check</span></div>
+        <div class="tagline">Plataforma para cuidadores</div>
+      </div>
+    </div>
+    <ul class="nav-list">
+      <li><a href="dashboard.html" class="nav-item active">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v9a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1v-9"/></svg>
+        Panel de control</a></li>
+      <li><a href="reportes.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+        Reportes</a></li>
+      <li><a href="consejos.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 22h4M12 2a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 2Z"/></svg>
+        Consejos</a></li>
+      <li><a href="calendario.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        Calendario</a></li>
+      <li><a href="medicamentos.html" class="nav-item">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="9" width="18" height="9" rx="3" transform="rotate(-20 12 12)"/><path d="M8 12h8" transform="rotate(-20 12 12)"/></svg>
+        Lista de medicamentos</a></li>
+    </ul>
+    <div class="sidebar-help">
+      <div class="help-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.7-2 1.8-2 3.5M12 17h.01"/></svg>
+      </div>
+      <p>¿Necesitas ayuda? Contáctanos por WhatsApp o correo.</p>
+      <button class="btn-help" id="help-btn">Centro de ayuda</button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="topbar">
+      <div>
+        <a href="dashboard.html" style="display:inline-flex; align-items:center; gap:6px; color:var(--text-muted); font-size:13.5px; margin-bottom:6px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m15 18-6-6 6-6"/></svg> Volver
+        </a>
+        <h1>Agregar familiar</h1>
+        <div class="subtitle" id="page-sub">Conecta a un familiar usando su código único.</div>
+      </div>
+      <div class="topbar-right">
+        <button class="bell-btn" id="tb-bell">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6Z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <span class="bell-badge">2</span>
+        </button>
+        <div class="user-menu">
+          <button class="user-chip" id="tb-user-chip">
+            <div class="avatar js-user-avatar">U</div>
+            <div class="who"><div class="name" id="tb-user-name">—</div><div class="role">Cuidadora</div></div>
+          </button>
+          <div class="dropdown" id="tb-dropdown">
+            <a href="perfil.html">Mi perfil</a>
+            <button id="tb-logout" class="danger">Cerrar sesión</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="wizard-steps">
+      <div class="wstep active" id="ws-1"><span class="num">1</span> Ingresar código</div>
+      <div class="wline"></div>
+      <div class="wstep" id="ws-2"><span class="num">2</span> Verificar familiar</div>
+      <div class="wline"></div>
+      <div class="wstep" id="ws-3"><span class="num">3</span> ¡Listo!</div>
+    </div>
+
+    <div class="two-col-wizard">
+      <div class="card" id="wizard-card">
+
+        <!-- STEP 1 -->
+        <div id="step-1">
+          <div class="qr-drop">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 14h2v2h-2zM14 19h2v2h-2zM19 19h2v2h-2z"/></svg>
+          </div>
+          <h3 style="text-align:center; margin:0 0 6px;">Ingresa el código único de tu familiar</h3>
+          <p style="text-align:center; color:var(--text-muted); font-size:13px; margin:0 0 20px;">Este código lo genera tu familiar desde su app AlimCheck.</p>
+
+          <div class="field" style="max-width:340px; margin:0 auto 18px;">
+            <div class="input-wrap no-icon">
+              <input type="text" id="family-code" placeholder="Ej: A7B3-KL9M-2PQR" style="text-align:center; letter-spacing:1px; font-weight:600;">
+            </div>
+          </div>
+
+          <div style="max-width:340px; margin:0 auto;">
+            <button class="btn btn-primary btn-block" id="search-btn">
+              Buscar familiar
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            </button>
+            <div class="divider-or">o</div>
+            <button class="btn btn-outline btn-block" id="scan-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3"/><path d="M3 12h18"/></svg>
+              Escanear código QR
+            </button>
+          </div>
+
+          <div class="banner-info">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
+            <div>Rápido, fácil y seguro <small>En segundos podrás monitorear la salud y medicamentos de tu familiar.</small></div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="step-2" style="display:none;">
+          <h3 style="margin:0 0 4px;">Verifica y completa los datos</h3>
+          <p style="color:var(--text-muted); font-size:13px; margin:0 0 20px;">Confirma la información de tu familiar y agrega sus medicamentos.</p>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="mem-name">Nombre completo</label>
+              <div class="input-wrap no-icon"><input type="text" id="mem-name" placeholder="Ej: Rosa Martínez" required></div>
+            </div>
+            <div class="field">
+              <label for="mem-relation">Parentesco</label>
+              <div class="input-wrap no-icon">
+                <select id="mem-relation">
+                  <option value="Mamá">Mamá</option>
+                  <option value="Papá">Papá</option>
+                  <option value="Abuela">Abuela</option>
+                  <option value="Abuelo">Abuelo</option>
+                  <option value="Tía">Tía</option>
+                  <option value="Tío">Tío</option>
+                  <option value="Hermano/a">Hermano/a</option>
+                  <option value="Otro familiar">Otro familiar</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Ícono de perfil</label>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;" id="emoji-picker">
+              ${''}
+            </div>
+          </div>
+
+          <div class="card-title" style="margin-top:6px;">Medicamentos <button type="button" class="btn btn-ghost btn-sm" id="add-med-row">+ Agregar</button></div>
+          <div id="med-rows-wrap"></div>
+
+          <div class="modal-actions" style="margin-top:22px;">
+            <button class="btn btn-outline" id="back-to-1">Atrás</button>
+            <button class="btn btn-primary" id="confirm-btn">Confirmar y agregar</button>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="step-3" style="display:none; text-align:center; padding: 30px 10px;">
+          <div class="icon-circle" style="background:var(--green-light); color:#16803D; width:70px; height:70px; margin:0 auto 18px;">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>
+          </div>
+          <h2 style="margin:0 0 6px;">¡Familiar agregado con éxito!</h2>
+          <p style="color:var(--text-muted); margin:0 0 24px;" id="success-text"></p>
+          <a href="dashboard.html" class="btn btn-primary">Ir al panel de control</a>
+        </div>
+      </div>
+
+      <!-- SIDE PANEL -->
+      <div class="side-tip" id="side-tip-1">
+        <h4>¿Dónde encuentro el código?</h4>
+        <p>Tu familiar puede obtener su código desde la app en:</p>
+        <div class="code-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 5-6 8-6s6.5 2 8 6"/></svg>
+          Perfil <span>›</span> Mi código
+        </div>
+        <div class="qr-drop" style="margin-top:22px; width:130px; height:130px; border-radius:20px;">
+          <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <p style="text-align:center; margin-top:10px; font-weight:600; color:var(--purple-dark);">¿No tienes un código? <br><button class="btn btn-ghost btn-sm" id="use-demo-btn" style="margin-top:8px;">Usar datos de ejemplo</button></p>
+      </div>
+      <div class="side-tip" style="display:none;" id="side-tip-2">
+        <h4>Consejo</h4>
+        <p>Agrega el horario exacto de cada medicamento para que AlimCheck te avise a tiempo y calcule la próxima dosis automáticamente.</p>
+        <h4>Conexión segura</h4>
+        <p>Solo tú podrás ver y administrar la información de este familiar desde tu cuenta.</p>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  const user = requireAuth();
+  if (user) initTopbar(user);
+
+  const EMOJIS = ['👵','👴','👩','👨','👩‍🦳','👨‍🦳','👧','👦'];
+  let selectedEmoji = EMOJIS[0];
+  let medRowCount = 0;
+  let foundCode = '';
+
+  document.getElementById('emoji-picker').innerHTML = EMOJIS.map((e, i) => `
+    <button type="button" class="emoji-opt" data-emoji="${e}" style="width:42px;height:42px;border-radius:12px;border:2px solid ${i===0?'var(--purple)':'var(--border)'};background:${i===0?'var(--purple-light)':'#fff'};font-size:19px;">${e}</button>
+  `).join('');
+
+  document.querySelectorAll('.emoji-opt').forEach(btn => {
+    btn.addEventListener('click', () => {
+      selectedEmoji = btn.dataset.emoji;
+      document.querySelectorAll('.emoji-opt').forEach(b => {
+        b.style.border = '2px solid var(--border)';
+        b.style.background = '#fff';
+      });
+      btn.style.border = '2px solid var(--purple)';
+      btn.style.background = 'var(--purple-light)';
+    });
+  });
+
+  function addMedRow(prefill) {
+    medRowCount++;
+    const rowId = `medrow-${medRowCount}`;
+    const wrap = document.getElementById('med-rows-wrap');
+    const div = document.createElement('div');
+    div.className = 'med-row';
+    div.id = rowId;
+    div.innerHTML = `
+      <div class="med-info" style="display:grid; grid-template-columns: 1.4fr 1fr 0.9fr; gap:8px; width:100%;">
+        <input type="text" placeholder="Nombre del medicamento" class="med-name-input" value="${prefill?.name || ''}" style="padding:9px 10px; border-radius:8px; border:1px solid var(--border); font-size:13px;">
+        <input type="text" placeholder="Dosis (ej. 50 mg)" class="med-dose-input" value="${prefill?.dose || ''}" style="padding:9px 10px; border-radius:8px; border:1px solid var(--border); font-size:13px;">
+        <input type="time" class="med-time-input" value="${prefill?.time || '08:00'}" style="padding:9px 10px; border-radius:8px; border:1px solid var(--border); font-size:13px;">
+      </div>
+      <button type="button" class="remove-med-row" title="Quitar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    `;
+    wrap.appendChild(div);
+    div.querySelector('.remove-med-row').addEventListener('click', () => div.remove());
+  }
+
+  document.getElementById('add-med-row').addEventListener('click', () => addMedRow());
+
+  function goToStep(n) {
+    [1,2,3].forEach(i => {
+      document.getElementById(`step-${i}`).style.display = i === n ? 'block' : 'none';
+      const stepEl = document.getElementById(`ws-${i}`);
+      stepEl.classList.remove('active','done');
+      if (i < n) stepEl.classList.add('done');
+      if (i === n) stepEl.classList.add('active');
+    });
+    document.getElementById('side-tip-1').style.display = n === 1 ? 'block' : 'none';
+    document.getElementById('side-tip-2').style.display = n === 2 ? 'block' : 'none';
+    const sub = document.getElementById('page-sub');
+    sub.textContent = n === 1 ? 'Conecta a un familiar usando su código único.'
+                     : n === 2 ? 'Revisa y completa la información antes de confirmar.'
+                     : '¡Todo listo!';
+  }
+
+  function proceedToVerify(code) {
+    foundCode = code;
+    document.getElementById('mem-name').value = '';
+    document.getElementById('med-rows-wrap').innerHTML = '';
+    medRowCount = 0;
+    addMedRow({ name: '', dose: '', time: '08:00' });
+    goToStep(2);
+  }
+
+  document.getElementById('search-btn').addEventListener('click', () => {
+    const code = document.getElementById('family-code').value.trim();
+    if (!code) {
+      showToast('Ingresa un código para continuar.', 'error');
+      return;
+    }
+    showToast('Familiar encontrado. Completa sus datos.', 'success');
+    proceedToVerify(code);
+  });
+
+  document.getElementById('scan-btn').addEventListener('click', () => {
+    showToast('El escáner QR es solo una demostración. Usa el código manual.');
+  });
+
+  document.getElementById('use-demo-btn').addEventListener('click', () => {
+    document.getElementById('family-code').value = generateFamilyCode();
+    showToast('Datos de ejemplo generados.', 'success');
+    proceedToVerify(document.getElementById('family-code').value);
+    document.getElementById('mem-name').value = 'Rosa Martínez';
+    document.getElementById('mem-relation').value = 'Abuela';
+  });
+
+  document.getElementById('back-to-1').addEventListener('click', () => goToStep(1));
+
+  document.getElementById('confirm-btn').addEventListener('click', () => {
+    const name = document.getElementById('mem-name').value.trim();
+    const relation = document.getElementById('mem-relation').value;
+    if (!name) {
+      showToast('Ingresa el nombre de tu familiar.', 'error');
+      return;
+    }
+    const medications = [];
+    document.querySelectorAll('#med-rows-wrap .med-row').forEach(row => {
+      const mname = row.querySelector('.med-name-input').value.trim();
+      const dose = row.querySelector('.med-dose-input').value.trim();
+      const time = row.querySelector('.med-time-input').value;
+      if (mname) medications.push({ id: uid('med'), name: mname, dose: dose || 'Sin especificar', time: time || '08:00', log: {} });
+    });
+
+    const member = {
+      id: uid('fam'),
+      name,
+      relation,
+      emoji: selectedEmoji,
+      code: foundCode || generateFamilyCode(),
+      medications
+    };
+    addFamilyMember(user.email, member);
+    document.getElementById('success-text').textContent = `${name} ahora está conectado a tu cuenta de AlimCheck.`;
+    goToStep(3);
+  });
+
+  document.getElementById('help-btn').addEventListener('click', () => showToast('Puedes escribirnos por WhatsApp o correo desde el Centro de ayuda.'));
+</script>
+</body>
+</html>
